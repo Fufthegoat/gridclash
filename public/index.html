@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grid Clash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-glow"></div>
+
+  <div id="app">
+    <header>
+      <h1>GRID<span>·</span>CLASH</h1>
+      <div id="status" class="muted"></div>
+    </header>
+
+    <!-- Lobby -->
+    <section id="lobby" class="panel">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>Capture the grid.</h2>
+          <p class="hint">A 60-second realtime territory duel, two players, one server.</p>
+        </div>
+        <canvas id="hero-canvas" width="96" height="96"></canvas>
+      </div>
+      <div class="row">
+        <input id="name" maxlength="20" placeholder="Your name" />
+        <input id="code" maxlength="5" placeholder="ROOM" />
+        <button id="join">Join</button>
+        <button id="newroom" class="ghost">New room</button>
+      </div>
+      <p class="hint">Share the room code with your opponent. First to click <b>Ready</b> picks a side.</p>
+      <p id="error" class="error"></p>
+    </section>
+
+    <!-- Game -->
+    <section id="game" class="panel hidden">
+      <div id="hud">
+        <div class="pcard blue" id="card0">
+          <div class="avatar" id="av0">?</div>
+          <div class="pinfo">
+            <span class="pname" id="name0">–</span>
+            <b class="pscore" id="score0">0</b>
+          </div>
+        </div>
+
+        <div id="center">
+          <div id="timer">60</div>
+          <div id="bar"><i id="barfill"></i></div>
+        </div>
+
+        <div class="pcard orange right" id="card1">
+          <div class="pinfo">
+            <span class="pname" id="name1">–</span>
+            <b class="pscore" id="score1">0</b>
+          </div>
+          <div class="avatar" id="av1">?</div>
+        </div>
+      </div>
+
+      <div id="board-wrap">
+        <canvas id="board" width="640" height="640"></canvas>
+        <div id="overlay" class="hidden">
+          <div id="room-banner" class="hidden">
+            <div class="rb-label">ROOM CREATED — SHARE THE CODE</div>
+            <div id="rb-code">· · · · ·</div>
+            <button id="copy2" class="ghost">⧉ <span>Copy invite link</span></button>
+            <div id="rb-wait" class="rb-wait"></div>
+          </div>
+          <div id="overlay-count" class="hidden"></div>
+          <div id="overlay-text"></div>
+          <button id="rematch" class="hidden">I'm in — waiting for host</button>
+        </div>
+      </div>
+
+      <div id="lobby-bar">
+        <div id="players"></div>
+        <button id="ready">Ready</button>
+        <button id="start" class="hidden">▶ Start game</button>
+        <button id="copy" class="ghost small" title="Copy invite link">⧉ <span id="room-code"></span></button>
+      </div>
+    </section>
+
+    <footer class="muted">Every click stamps a 5-tile star ★ · spam your tiles to reinforce them · strike enemy tiles to chip their defence and paint them yours</footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
